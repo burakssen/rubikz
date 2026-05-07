@@ -1,0 +1,17 @@
+.{
+    .name = .rubikz,
+    .version = "0.0.1",
+    .dependencies = .{
+        .entt = .{
+            .url = "git+https://github.com/prime31/zig-ecs#dcfaddf1011f4a543127e67df89c314d98387d8f",
+            .hash = "entt-1.0.0-qJPtbL7vAgBQJsEfw-QB-C5WSHXZ7dStpwj6cGwfDCc0",
+        },
+        .raylib = .{
+            .url = "git+https://github.com/raysan5/raylib#aceb8ce3a8677758b1c0791c3bfdbb01cdb299b7",
+            .hash = "raylib-6.0.0-whq8uJBwLwW5YOsHoNgzqvnGllMiOX7IhFoukNSXr2BE",
+        },
+    },
+    .minimum_zig_version = "0.16.0",
+    .paths = .{""},
+    .fingerprint = 0x26ea87bf1cfc58b5,
+}
