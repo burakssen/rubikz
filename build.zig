@@ -33,6 +33,9 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
         .root_source_file = b.path("src/app/app.zig"),
+        .imports = &.{
+            .{ .name = "core", .module = core_mod },
+        },
     });
 
     const exe_mod = b.createModule(.{
@@ -54,4 +57,15 @@ pub fn build(b: *std.Build) void {
     const run_step = b.step("run", "Run Rubikz executable");
     const run_cmd = b.addRunArtifact(exe);
     run_step.dependOn(&run_cmd.step);
+
+    const core_tests = b.addTest(.{
+        .root_module = core_mod,
+    });
+    const app_tests = b.addTest(.{
+        .root_module = app_mod,
+    });
+
+    const test_step = b.step("test", "Run unit tests");
+    test_step.dependOn(&b.addRunArtifact(core_tests).step);
+    test_step.dependOn(&b.addRunArtifact(app_tests).step);
 }
