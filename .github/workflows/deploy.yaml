@@ -57,7 +57,7 @@ jobs:
       - name: Build WASM
         run: |
           zig build -Dtarget=wasm32-emscripten -Doptimize=ReleaseFast
-          mv zig-out/web/flip.html zig-out/web/index.html
+          mv zig-out/web/rubikz.html zig-out/web/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
