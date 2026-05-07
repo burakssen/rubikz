@@ -1,4 +1,7 @@
 const std = @import("std");
+const wasm_panic = @import("wasm_panic");
+
+pub const panic = wasm_panic.panic;
 
 pub const cube = @import("cube/cube.zig");
 pub const platform = @import("platform.zig");

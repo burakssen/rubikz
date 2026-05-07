@@ -5,6 +5,13 @@ const hud = @import("hud.zig");
 const input = @import("input.zig");
 const render = @import("render.zig");
 const types = @import("types.zig");
+const wasm_panic = @import("wasm_panic");
+
+pub const panic = wasm_panic.panic;
+
+const emscripten = @cImport({
+    @cInclude("emscripten.h");
+});
 
 const rl = core.platform.rl;
 const App = @This();
